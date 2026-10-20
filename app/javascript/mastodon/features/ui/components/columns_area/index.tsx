@@ -1,16 +1,23 @@
 import { useCallback, useRef } from 'react';
 
 import classNames from 'classnames';
+import { useLocation } from 'react-router-dom';
 
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
 import { NavigationPanel } from '@/mastodon/features/navigation_panel';
-import { MobileNavigation } from '@/mastodon/features/navigation_panel/mobile_nav';
+import {
+  MobileNavigation,
+  SlideOutNavigation,
+} from '@/mastodon/features/navigation_panel/mobile_nav';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useStorageState } from '@/mastodon/hooks/useStorage';
 import { useIdentity } from '@/mastodon/identity_context';
 import { Footer } from 'mastodon/features/custom_homepage/components/footer';
 
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { RetroComposeBox } from '../retro/compose_box';
+import { RetroHeader } from '../retro/header';
+import { RetroSidebar } from '../retro/sidebar';
 
 import { MultiColumnContent } from './multi_column_content';
 import classes from './styles.module.scss';
@@ -23,6 +30,7 @@ export const ColumnsArea: React.FC<{
   ref?: React.Ref<HTMLDivElement>;
 }> = ({ children, minimalShell, singleColumn, ref }) => {
   const isMobile = useBreakpoint('openable');
+  const { pathname } = useLocation();
 
   const { accountId } = useIdentity();
   const shouldFocusToggleButtonRef = useRef(false);
@@ -53,21 +61,17 @@ export const ColumnsArea: React.FC<{
 
   if (singleColumn) {
     return (
-      <div
-        ref={ref}
-        className={classes.root}
-        data-collapsed={isSidebarCollapsed}
-      >
-        <div className={classes.navigationWrapper}>
-          <NavigationPanel
-            collapsed={isSidebarCollapsed}
-            onToggleCollapsed={toggleIsCollapsed}
-            shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
-          />
+      <div ref={ref} className='retro-layout'>
+        <RetroHeader />
+        <div className='retro-shell'>
+          <main className={classNames(classes.main, 'retro-shell__main')}>
+            {pathname === '/home' && <RetroComposeBox />}
+            {children}
+          </main>
+          <RetroSidebar />
         </div>
-        {isMobile ? <MobileNavigation /> : <ComposeButton />}
-
-        <main className={classes.main}>{children}</main>
+        <SlideOutNavigation />
+        <ComposeButton />
       </div>
     );
   }

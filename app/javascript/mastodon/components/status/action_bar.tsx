@@ -112,7 +112,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
     status.visibility === 'public' || status.visibility === 'unlisted';
 
   return (
-    <div className={classes.actions}>
+    <div className={classNames(classes.actions, 'retro-status-actions')}>
       <Button
         size='sm'
         clipPadding
@@ -121,11 +121,17 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         onClick={reply.action}
         tooltip={{ type: 'label', text: reply.title }}
       >
-        {withCounters && <AnimatedNumber value={reply.counter ?? 0} />}
+        <FormattedMessage id='status.reply' defaultMessage='Reply' />
+        {withCounters && !!reply.counter && (
+          <AnimatedNumber value={reply.counter} />
+        )}
       </Button>
 
       <StatusReblogButton statusId={statusId}>
-        {withCounters && <AnimatedNumber value={status.reblogs_count} />}
+        <FormattedMessage id='status.reblog' defaultMessage='Boost' />
+        {withCounters && status.reblogs_count > 0 && (
+          <AnimatedNumber value={status.reblogs_count} />
+        )}
       </StatusReblogButton>
 
       <ToggleButton
@@ -141,7 +147,10 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         onAnimationEnd={handleLikeAnimationEnd}
         className={classes.actionsButtonGap}
       >
-        {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
+        <FormattedMessage id='status.favourite' defaultMessage='Favourite' />
+        {withCounters && !!like.counter && (
+          <AnimatedNumber value={like.counter} />
+        )}
       </ToggleButton>
 
       {isPublic && (

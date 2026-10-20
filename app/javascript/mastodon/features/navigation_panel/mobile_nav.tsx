@@ -143,7 +143,7 @@ export const MobileNavigation: React.FC = () => {
 
 const MENU_WIDTH = 320;
 
-const SlideOutNavigation: React.FC = () => {
+export const SlideOutNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
   const overlayRef = useRef<HTMLDivElement>(null);
 

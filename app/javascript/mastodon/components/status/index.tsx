@@ -187,6 +187,7 @@ export const Status: React.FC<StatusProps> = ({
         onAuxClick={onOpenClick}
         className={classNames(
           classes.root,
+          'retro-status',
           variant === 'feed' && classes.variantFeed,
           variant === 'thread' && classes.variantThread,
           variant === 'page' && classes.variantPage,

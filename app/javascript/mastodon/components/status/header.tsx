@@ -27,7 +27,13 @@ import { accountStatusLinkProps, statusLink } from './utils';
 interface StatusHeaderProps {
   status: Pick<
     AccountStatusShape,
-    'id' | 'account' | 'created_at' | 'edited_at' | 'visibility' | 'mentions'
+    | 'id'
+    | 'account'
+    | 'created_at'
+    | 'edited_at'
+    | 'visibility'
+    | 'mentions'
+    | 'application'
   >;
   className?: string;
   featured?: boolean;
@@ -68,6 +74,16 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
           >
             {handle ?? <Skeleton width='7ch' />}
           </Link>
+          {status.application?.name && (
+            <span className='status__via'>
+              {' '}
+              <FormattedMessage
+                id='retro.status.via'
+                defaultMessage='via {name}'
+                values={{ name: status.application.name }}
+              />
+            </span>
+          )}
         </p>
       </div>
 
