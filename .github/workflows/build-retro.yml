@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - retro-ui-4.7.6
+      - retro-ui-4.7.7
 
 permissions:
   contents: read
@@ -22,9 +22,9 @@ jobs:
         ghcr.io/${{ github.repository_owner }}/mastodon-retro
       version_metadata: retro.2010
       flavor: |
-        latest=true
+        latest=false
       tags: |
-        type=raw,value=4.7.6-retro
+        type=raw,value=4.7.7-retro
         type=sha
     secrets: inherit
 
@@ -36,8 +36,8 @@ jobs:
         ghcr.io/${{ github.repository_owner }}/mastodon-retro-streaming
       version_metadata: retro.2010
       flavor: |
-        latest=true
+        latest=false
       tags: |
-        type=raw,value=4.7.6-retro
+        type=raw,value=4.7.7-retro
         type=sha
     secrets: inherit
