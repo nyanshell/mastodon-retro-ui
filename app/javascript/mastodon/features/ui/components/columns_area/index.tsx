@@ -70,7 +70,7 @@ export const ColumnsArea: React.FC<{
           </main>
           <RetroSidebar />
         </div>
-        <SlideOutNavigation />
+        <SlideOutNavigation fullNavigation />
         <ComposeButton />
       </div>
     );

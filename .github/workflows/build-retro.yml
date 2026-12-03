@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - retro-ui-4.7.7
+      - retro-ui-5.0.0
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
       flavor: |
         latest=false
       tags: |
-        type=raw,value=4.7.7-retro
+        type=raw,value=5.0.0-retro
         type=sha
     secrets: inherit
 
@@ -38,6 +38,6 @@ jobs:
       flavor: |
         latest=false
       tags: |
-        type=raw,value=4.7.7-retro
+        type=raw,value=5.0.0-retro
         type=sha
     secrets: inherit

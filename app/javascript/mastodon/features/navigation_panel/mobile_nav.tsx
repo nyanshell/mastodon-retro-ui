@@ -143,9 +143,14 @@ export const MobileNavigation: React.FC = () => {
 
 const MENU_WIDTH = 320;
 
-export const SlideOutNavigation: React.FC = () => {
+export const SlideOutNavigation: React.FC<{ fullNavigation?: boolean }> = ({
+  fullNavigation = false,
+}) => {
   const dispatch = useAppDispatch();
   const overlayRef = useRef<HTMLDivElement>(null);
+  const closeNavigation = useCallback(() => {
+    dispatch(closeMobileMenu());
+  }, [dispatch]);
 
   const isOpen = useAppSelector((state) => state.navigation.isMobileMenuOpen);
 
@@ -258,7 +263,10 @@ export const SlideOutNavigation: React.FC = () => {
       inert={!isOpen}
     >
       <animated.div className={classes.slideOut} {...bind()} style={{ x }}>
-        <NavigationPanel mode='slide-out' />
+        <NavigationPanel
+          mode={fullNavigation ? 'static' : 'slide-out'}
+          onToggleCollapsed={closeNavigation}
+        />
       </animated.div>
     </div>
   );
