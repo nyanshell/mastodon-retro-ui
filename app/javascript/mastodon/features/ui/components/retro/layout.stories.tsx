@@ -4,6 +4,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { http, HttpResponse } from 'msw/http';
 import { expect, within } from 'storybook/test';
 
+import { Column } from '@/mastodon/components/column';
+import { ColumnHeader } from '@/mastodon/components/column_header';
 import { Status } from '@/mastodon/components/status';
 import {
   accountFactoryImmutable,
@@ -18,7 +20,12 @@ const meta = {
   component: ColumnsArea,
   args: {
     singleColumn: true,
-    children: <Status id='1' />,
+    children: (
+      <Column>
+        <ColumnHeader title='Home' />
+        <Status id='1' />
+      </Column>
+    ),
   },
   render(args) {
     return (
@@ -62,6 +69,26 @@ export const Home: Story = {
     await expect(canvas.getByText("What's happening?")).toBeVisible();
     await expect(canvasElement.querySelectorAll('#composer-text')).toHaveLength(
       1,
+    );
+    const shell = canvasElement.querySelector<HTMLElement>('.retro-shell');
+    const columnHeader = canvas
+      .getByRole('heading', { name: 'Home', level: 1 })
+      .closest('header');
+    if (!shell || !columnHeader) {
+      throw new Error('Retro shell or column header is missing');
+    }
+    await expect(getComputedStyle(columnHeader).backgroundColor).toBe(
+      getComputedStyle(shell).backgroundColor,
+    );
+    const composeForm = canvasElement.querySelector<HTMLElement>(
+      '.retro-compose form',
+    );
+    const columnHeaderLayout = columnHeader.firstElementChild;
+    if (!composeForm || !(columnHeaderLayout instanceof HTMLElement)) {
+      throw new Error('Compose form or column header layout is missing');
+    }
+    await expect(getComputedStyle(columnHeaderLayout).borderTopLeftRadius).toBe(
+      getComputedStyle(composeForm).borderTopLeftRadius,
     );
   },
 };

@@ -228,6 +228,14 @@ body.app-body.layout-single-column {
 }
 
 .retro-shell {
+  // Inside the white retro shell, sticky column headers (`ColumnHeader`'s
+  // `.root` wrapper) use `--color-bg-desktop` to blend behind rounded corners,
+  // and `.layout` uses `--radius-6` (24px in stock Mastodon 5). Match them to
+  // the shell's white background and the retro 5px corner radius used by the
+  // compose box and sidebar cards.
+  --color-bg-desktop: var(--color-bg-primary);
+  --radius-6: 5px;
+
   box-sizing: border-box;
   max-width: 905px;
   margin: 14px auto;
@@ -245,6 +253,11 @@ body.app-body.layout-single-column {
     width: auto;
     max-width: none;
     background: transparent;
+
+    [data-column-root] {
+      border-bottom: var(--border-column);
+      border-radius: 0 0 5px 5px;
+    }
   }
 
   // The timeline body: bordered rounded box under the section header.
