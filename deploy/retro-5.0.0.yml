@@ -1,0 +1,10 @@
+# Run the pre-deployment migrations before deploying this overlay.
+# See docs/retro-upgrades.md. Redis must already be at least 7.2.
+version: '3.8'
+services:
+  web:
+    image: ghcr.io/nyanshell/mastodon-retro:5.0.0-retro
+  sidekiq:
+    image: ghcr.io/nyanshell/mastodon-retro:5.0.0-retro
+  streaming:
+    image: ghcr.io/nyanshell/mastodon-retro-streaming:5.0.0-retro

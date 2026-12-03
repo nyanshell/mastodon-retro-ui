@@ -1,0 +1,9 @@
+# Overlay for an existing production Docker Swarm stack.
+version: '3.8'
+services:
+  web:
+    image: ghcr.io/nyanshell/mastodon-retro:4.7.7-retro
+  sidekiq:
+    image: ghcr.io/nyanshell/mastodon-retro:4.7.7-retro
+  streaming:
+    image: ghcr.io/nyanshell/mastodon-retro-streaming:4.7.7-retro
